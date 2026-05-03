@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinding Visualizer | Akshit Godiyal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark"> <!-- Added default theme class -->
+    <div class="header">
+        <h1>Advanced Pathfinding Engine</h1>
+        <p class="subtitle">Visualize complex routing algorithms in real-time</p>
+        
+        <div class="glass-panel main-controls">
+            <div class="controls-row">
+                <select id="algo-select" class="glass-input">
+                    <option value="astar">A* (A-Star) Search</option>
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                    <option value="greedy">Greedy Best-First Search</option>
+                    <option value="bfs">Breadth-First Search (BFS)</option>
+                    <option value="dfs">Depth-First Search (DFS)</option>
+                </select>
+                
+                <select id="brush-select" class="glass-input">
+                    <option value="wall">🖌️ Draw Walls</option>
+                    <option value="weight">🖌️ Draw Mud (Weight)</option>
+                </select>
+
+                <select id="speed-select" class="glass-input">
+                    <option value="10">Speed: Normal</option>
+                    <option value="1">Speed: Fast</option>
+                    <option value="50">Speed: Slow</option>
+                </select>
+
+                <!-- NEW THEME SELECTOR -->
+                <select id="theme-select" class="glass-input">
+                    <option value="theme-dark">🌙 Dark Mode</option>
+                    <option value="theme-light">☀️ Light Mode</option>
+                    <option value="theme-neon">⚡ Neon Mode</option>
+                    <option value="theme-terminal">💻 Terminal Mode</option>
+                </select>
+            </div>
+
+            <div class="controls-row buttons-row">
+                <button id="start-btn" class="glow-btn primary-btn">🚀 Start Search</button>
+                <button id="maze-btn" class="glass-btn">🎲 Random Maze</button>
+                <button id="clear-path-btn" class="glass-btn">🧹 Clear Path</button>
+                <button id="clear-board-btn" class="glass-btn danger-btn">🗑️ Clear Board</button>
+            </div>
+        </div>
+
+        <div class="glass-panel dashboard">
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-label">Nodes Explored</span>
+                    <span id="stat-explored" class="stat-value">0</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-box">
+                    <span class="stat-label">Path Length</span>
+                    <span id="stat-length" class="stat-value">0</span>
+                </div>
+            </div>
+            
+            <div class="info-panel" id="info-panel">
+                <h3 id="algo-title">A* (A-Star) Search</h3>
+                <p><strong>Pros:</strong> <span id="algo-pros">The industry standard for pathfinding. Uses a 'heuristic' (smart guess) to sprint toward the target. Guarantees the shortest path while exploring far fewer nodes than Dijkstra.</span></p>
+                <p><strong>Cons:</strong> <span id="algo-cons">Slightly more computationally heavy per node than BFS.</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid Container -->
+    <div class="grid-wrapper">
+        <div id="grid-container" class="grid"></div>
+    </div>
+
+    <!-- PERSONAL BRANDING FOOTER -->
+    <div class="creator-brand">
+        <div class="emblem">💠</div> 
+        <div>Designed & Engineered by <span>Akshit Godiyal</span></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

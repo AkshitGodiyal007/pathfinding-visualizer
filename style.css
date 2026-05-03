@@ -1,0 +1,226 @@
+/* --- THEME VARIABLES --- */
+/* Default (Dark Mode) */
+body.theme-dark {
+    --bg-main: #0f172a;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-color: #38bdf8;
+    --grid-bg: #334155;
+    --node-empty: rgba(255, 255, 255, 0.9);
+    --node-wall: #1e293b;
+    --node-start: #22c55e;
+    --node-end: #ef4444;
+    --node-visited: rgba(56, 189, 248, 0.5);
+    --node-path: #fde047;
+    --font-family: 'Outfit', sans-serif;
+}
+
+/* Light Mode */
+body.theme-light {
+    --bg-main: #f1f5f9;
+    --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent-color: #0284c7;
+    --grid-bg: #cbd5e1;
+    --node-empty: #ffffff;
+    --node-wall: #475569;
+    --node-start: #16a34a;
+    --node-end: #dc2626;
+    --node-visited: rgba(14, 165, 233, 0.6);
+    --node-path: #eab308;
+    --font-family: 'Outfit', sans-serif;
+}
+
+/* Neon Cyberpunk Mode */
+body.theme-neon {
+    --bg-main: #09090b;
+    --bg-gradient: linear-gradient(135deg, #09090b 0%, #271c19 100%);
+    --glass-bg: rgba(0, 0, 0, 0.5);
+    --glass-border: #f43f5e;
+    --text-main: #f43f5e;
+    --text-muted: #fb7185;
+    --accent-color: #06b6d4;
+    --grid-bg: #000000;
+    --node-empty: #18181b;
+    --node-wall: #f43f5e;
+    --node-start: #a3e635;
+    --node-end: #d946ef;
+    --node-visited: rgba(6, 182, 212, 0.6);
+    --node-path: #fbbf24;
+    --font-family: 'Outfit', sans-serif;
+}
+
+/* Terminal / Retro Mode */
+body.theme-terminal {
+    --bg-main: #000000;
+    --bg-gradient: #000000;
+    --glass-bg: transparent;
+    --glass-border: #22c55e;
+    --text-main: #4ade80;
+    --text-muted: #22c55e;
+    --accent-color: #4ade80;
+    --grid-bg: #052e16;
+    --node-empty: #000000;
+    --node-wall: #22c55e;
+    --node-start: #ffffff;
+    --node-end: #ef4444;
+    --node-visited: rgba(74, 222, 128, 0.3);
+    --node-path: #16a34a;
+    --font-family: 'Share Tech Mono', monospace;
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+    font-family: var(--font-family);
+    text-align: center;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px 10px 40px 10px;
+    min-height: 100vh;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+.header h1 {
+    margin: 0 0 5px 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+.subtitle {
+    margin: 0 0 25px 0;
+    color: var(--text-muted);
+}
+
+/* --- PANELS --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    margin: 0 auto 20px auto;
+    transition: all 0.5s ease;
+}
+
+.main-controls { max-width: 900px; }
+.dashboard { max-width: 900px; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+/* --- CONTROLS --- */
+.controls-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; }
+
+select.glass-input, button.glass-btn, button.glow-btn {
+    font-family: var(--font-family);
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-main);
+    border-radius: 8px;
+    background: var(--bg-main);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+select.glass-input:hover, button.glass-btn:hover { border-color: var(--accent-color); }
+
+button.glow-btn {
+    background: var(--accent-color);
+    color: var(--bg-main);
+    border: none;
+}
+button.glow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px var(--accent-color);
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+/* --- DASHBOARD --- */
+.stats-panel {
+    display: flex; justify-content: center; align-items: center;
+    padding: 15px; border-bottom: 1px solid var(--glass-border);
+}
+.stat-box { display: flex; flex-direction: column; align-items: center; min-width: 150px; }
+.stat-label { font-size: 12px; text-transform: uppercase; color: var(--text-muted); }
+.stat-value { font-size: 24px; font-weight: 800; color: var(--accent-color); }
+.stat-divider { width: 1px; height: 30px; background: var(--glass-border); margin: 0 20px; }
+
+.info-panel { padding: 30px 40px; text-align: left; }
+.info-panel h3 { margin: 0 0 15px 0; color: var(--accent-color); font-size: 1.6rem; }
+.info-panel p { margin: 10px 0; font-size: 17px; line-height: 1.6; color: var(--text-muted); }
+.info-panel strong { color: var(--text-main); }
+
+/* --- GRID (BUG FIX APPLIED HERE) --- */
+.grid-wrapper { 
+    display: flex; 
+    justify-content: center; 
+    padding: 20px; 
+    width: 100%;
+    overflow-x: auto; /* Allows scrolling if zoomed in too far instead of squishing */
+    box-sizing: border-box;
+}
+
+.grid {
+    display: grid; 
+    gap: 1px; 
+    background-color: var(--grid-bg);
+    padding: 10px; 
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    width: fit-content; /* This perfectly wraps the grid so it never distorts */
+    margin: 0 auto;
+    transition: background-color 0.5s ease;
+}
+
+.node {
+    width: 25px; /* Back to fixed pixels. The browser handles the zooming naturally. */
+    height: 25px; 
+    background-color: var(--node-empty);
+    transition: background-color 0.2s ease-in-out;
+}
+
+.node-start { background-color: var(--node-start) !important; border-radius: 50%; transform: scale(1.1); z-index: 10;}
+.node-end { background-color: var(--node-end) !important; border-radius: 50%; transform: scale(1.1); z-index: 10;}
+.node-wall { background-color: var(--node-wall); border-radius: 2px; }
+.node-weight { 
+    background-image: radial-gradient(#8B4513 30%, transparent 30%); 
+    background-color: rgba(210, 180, 140, 0.8); 
+    background-size: 10px 10px; background-position: center;
+} 
+
+.node-visited {
+    animation: pulse 1.2s ease-out forwards;
+}
+
+.node-path {
+    background-color: var(--node-path);
+    border-radius: 40%; transform: scale(0.85); z-index: 5;
+    animation: pathGlow 1.5s infinite alternate;
+}
+
+@keyframes pathGlow {
+    from { box-shadow: 0 0 5px var(--node-path); transform: scale(0.85); }
+    to { box-shadow: 0 0 15px var(--node-path); transform: scale(0.95); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.1); border-radius: 100%; background-color: var(--accent-color); opacity: 0.8;}
+    50% { background-color: var(--node-visited); }
+    100% { transform: scale(1); border-radius: 4px; background-color: var(--node-visited); }
+}
+
+/* --- BRANDING --- */
+.creator-brand {
+    margin-top: 40px; padding-top: 20px; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    color: var(--text-muted);
+}
+.creator-brand span { color: var(--accent-color); font-weight: 800; text-transform: uppercase; }
